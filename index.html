@@ -1,0 +1,1241 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>أ/ علاء السعيد فهمي</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary: #0a3d62;
+    --accent: #38ada9;
+    --accent2: #f8c291;
+    --bg: #f0f4f8;
+    --white: #ffffff;
+    --text: #1e272e;
+    --light: #dfe6e9;
+    --green: #6ab04c;
+    --red: #eb4d4b;
+    --shadow: 0 8px 32px rgba(10,61,98,0.13);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Tajawal', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  nav {
+    background: var(--primary);
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 70px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: white;
+    font-family: 'Cairo', sans-serif;
+    font-weight: 900;
+    font-size: 1.4rem;
+  }
+
+  .logo-icon {
+    width: 42px; height: 42px;
+    background: var(--accent);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 8px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: rgba(255,255,255,0.8);
+    text-decoration: none;
+    padding: 8px 18px;
+    border-radius: 8px;
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: all 0.2s;
+    cursor: pointer;
+  }
+
+  .nav-links a:hover, .nav-links a.active {
+    background: var(--accent);
+    color: white;
+  }
+
+  .page { display: none; animation: fadeIn 0.4s ease; }
+  .page.active { display: block; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero {
+    background: linear-gradient(135deg, var(--primary) 0%, #1a5276 60%, var(--accent) 100%);
+    color: white;
+    padding: 80px 2rem 60px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; left: -60px;
+    width: 300px; height: 300px;
+    background: rgba(56,173,169,0.15);
+    border-radius: 50%;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; right: -40px;
+    width: 250px; height: 250px;
+    background: rgba(248,194,145,0.12);
+    border-radius: 50%;
+  }
+
+  .hero h1 {
+    font-family: 'Cairo', sans-serif;
+    font-size: 3rem;
+    font-weight: 900;
+    margin-bottom: 1rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero p {
+    font-size: 1.15rem;
+    opacity: 0.85;
+    max-width: 500px;
+    margin: 0 auto 2rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-btn {
+    display: inline-block;
+    background: var(--accent2);
+    color: var(--primary);
+    padding: 14px 36px;
+    border-radius: 50px;
+    font-weight: 800;
+    font-size: 1.05rem;
+    cursor: pointer;
+    border: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-btn:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,0.2); }
+
+  .stats {
+    display: flex;
+    gap: 1.5rem;
+    padding: 2rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .stat-card {
+    background: white;
+    border-radius: 16px;
+    padding: 1.5rem 2.5rem;
+    text-align: center;
+    box-shadow: var(--shadow);
+    min-width: 140px;
+  }
+
+  .stat-num {
+    font-size: 2.2rem;
+    font-weight: 900;
+    color: var(--accent);
+    font-family: 'Cairo', sans-serif;
+  }
+
+  .stat-label { color: #636e72; font-size: 0.9rem; margin-top: 4px; }
+
+  .section {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 2rem;
+  }
+
+  .section-title {
+    font-family: 'Cairo', sans-serif;
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--primary);
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .section-title::after {
+    content: '';
+    flex: 1;
+    height: 3px;
+    background: linear-gradient(to left, transparent, var(--accent));
+    border-radius: 2px;
+  }
+
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .lesson-card {
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: transform 0.25s, box-shadow 0.25s;
+    cursor: pointer;
+  }
+
+  .lesson-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 40px rgba(10,61,98,0.18);
+  }
+
+  .card-header {
+    padding: 1.5rem;
+    background: linear-gradient(135deg, var(--primary), #1a5276);
+    color: white;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .card-icon {
+    width: 50px; height: 50px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.6rem;
+    flex-shrink: 0;
+  }
+
+  .card-title {
+    font-family: 'Cairo', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+  }
+
+  .card-subtitle { font-size: 0.82rem; opacity: 0.75; margin-top: 3px; }
+
+  .card-body { padding: 1.5rem; }
+
+  .card-body p {
+    color: #636e72;
+    font-size: 0.95rem;
+    line-height: 1.7;
+    margin-bottom: 1rem;
+  }
+
+  .tag {
+    display: inline-block;
+    background: #e8f8f5;
+    color: var(--accent);
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin-left: 6px;
+    margin-bottom: 6px;
+  }
+
+  .card-footer {
+    padding: 1rem 1.5rem;
+    border-top: 1px solid var(--light);
+    display: flex;
+    gap: 8px;
+  }
+
+  .btn {
+    flex: 1;
+    padding: 10px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    font-family: 'Tajawal', sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    transition: all 0.2s;
+    text-align: center;
+  }
+
+  .btn-primary { background: var(--primary); color: white; }
+  .btn-primary:hover { background: var(--accent); }
+  .btn-outline { background: transparent; color: var(--primary); border: 2px solid var(--primary); }
+  .btn-outline:hover { background: var(--primary); color: white; }
+
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    z-index: 999;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+  }
+
+  .modal-overlay.open { display: flex; }
+
+  .modal {
+    background: white;
+    border-radius: 24px;
+    max-width: 700px;
+    width: 100%;
+    max-height: 85vh;
+    overflow-y: auto;
+    animation: slideUp 0.3s ease;
+  }
+
+  @keyframes slideUp {
+    from { transform: translateY(40px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+
+  .modal-header {
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    color: white;
+    padding: 2rem;
+    border-radius: 24px 24px 0 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .modal-header h2 {
+    font-family: 'Cairo', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 800;
+  }
+
+  .close-btn {
+    width: 36px; height: 36px;
+    background: rgba(255,255,255,0.2);
+    border: none;
+    border-radius: 50%;
+    color: white;
+    font-size: 1.2rem;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: background 0.2s;
+  }
+
+  .close-btn:hover { background: rgba(255,255,255,0.35); }
+
+  .modal-body { padding: 2rem; }
+
+  .modal-body h3 {
+    font-family: 'Cairo', sans-serif;
+    color: var(--primary);
+    font-size: 1.1rem;
+    margin-bottom: 0.7rem;
+    margin-top: 1.2rem;
+  }
+
+  .modal-body p {
+    color: #444;
+    line-height: 1.85;
+    font-size: 0.97rem;
+  }
+
+  .highlight-box {
+    background: linear-gradient(135deg, #e8f8f5, #d5f5f2);
+    border-right: 4px solid var(--accent);
+    border-radius: 12px;
+    padding: 1rem 1.2rem;
+    margin: 1rem 0;
+    font-size: 0.95rem;
+    color: var(--primary);
+    font-weight: 600;
+  }
+
+  .quiz-hero {
+    background: linear-gradient(135deg, #1a3a4a, var(--accent));
+    color: white;
+    padding: 50px 2rem;
+    text-align: center;
+  }
+
+  .quiz-hero h1 {
+    font-family: 'Cairo', sans-serif;
+    font-size: 2.2rem;
+    font-weight: 900;
+  }
+
+  .quiz-hero p { opacity: 0.85; margin-top: 0.5rem; }
+
+  .quiz-topics {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 1.2rem;
+    padding: 2rem;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .topic-card {
+    background: white;
+    border-radius: 18px;
+    padding: 1.5rem;
+    box-shadow: var(--shadow);
+    cursor: pointer;
+    transition: all 0.25s;
+    text-align: center;
+    border: 3px solid transparent;
+  }
+
+  .topic-card:hover, .topic-card.selected {
+    border-color: var(--accent);
+    transform: scale(1.03);
+  }
+
+  .topic-icon { font-size: 2.5rem; margin-bottom: 0.8rem; }
+  .topic-name { font-family: 'Cairo', sans-serif; font-weight: 700; font-size: 1.05rem; color: var(--primary); }
+  .topic-count { color: #636e72; font-size: 0.85rem; margin-top: 4px; }
+
+  .start-quiz-btn {
+    display: block;
+    margin: 0 auto 2rem;
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 15px 50px;
+    border-radius: 50px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: var(--shadow);
+  }
+
+  .start-quiz-btn:hover { background: var(--accent); transform: translateY(-2px); }
+
+  .quiz-container {
+    max-width: 700px;
+    margin: 2rem auto;
+    padding: 0 1.5rem;
+    display: none;
+  }
+
+  .quiz-container.active { display: block; }
+
+  .progress-bar {
+    background: var(--light);
+    border-radius: 50px;
+    height: 10px;
+    margin-bottom: 1.5rem;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(to left, var(--accent), var(--primary));
+    border-radius: 50px;
+    transition: width 0.4s ease;
+  }
+
+  .question-card {
+    background: white;
+    border-radius: 20px;
+    padding: 2rem;
+    box-shadow: var(--shadow);
+    margin-bottom: 1.5rem;
+  }
+
+  .q-number {
+    font-size: 0.85rem;
+    color: var(--accent);
+    font-weight: 700;
+    margin-bottom: 0.8rem;
+  }
+
+  .q-text {
+    font-family: 'Cairo', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 1.5rem;
+    line-height: 1.6;
+  }
+
+  .options { display: flex; flex-direction: column; gap: 12px; }
+
+  .option {
+    padding: 14px 20px;
+    border-radius: 14px;
+    border: 2px solid var(--light);
+    cursor: pointer;
+    font-size: 1rem;
+    transition: all 0.2s;
+    font-family: 'Tajawal', sans-serif;
+    text-align: right;
+    background: white;
+    color: var(--text);
+  }
+
+  .option:hover { border-color: var(--accent); background: #e8f8f5; }
+  .option.correct { border-color: var(--green); background: #eafaf1; color: var(--green); font-weight: 700; }
+  .option.wrong { border-color: var(--red); background: #fdf0f0; color: var(--red); font-weight: 700; }
+
+  .explanation {
+    margin-top: 1rem;
+    padding: 1rem 1.2rem;
+    background: #f0f9ff;
+    border-right: 4px solid var(--accent);
+    border-radius: 10px;
+    font-size: 0.93rem;
+    color: #2d3436;
+    display: none;
+  }
+
+  .explanation.show { display: block; }
+
+  .next-btn {
+    width: 100%;
+    padding: 14px;
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 14px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: none;
+  }
+
+  .next-btn.show { display: block; }
+  .next-btn:hover { background: var(--accent); }
+
+  .result-card {
+    background: white;
+    border-radius: 24px;
+    padding: 3rem 2rem;
+    text-align: center;
+    box-shadow: var(--shadow);
+    display: none;
+  }
+
+  .result-card.show { display: block; }
+
+  .result-emoji { font-size: 4rem; margin-bottom: 1rem; }
+
+  .result-score {
+    font-family: 'Cairo', sans-serif;
+    font-size: 3.5rem;
+    font-weight: 900;
+    color: var(--accent);
+  }
+
+  .result-msg { font-size: 1.1rem; color: #636e72; margin: 0.5rem 0 1.5rem; }
+
+  .retry-btn {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 14px 40px;
+    border-radius: 50px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .retry-btn:hover { background: var(--accent); }
+
+  .summary-list { max-width: 900px; margin: 0 auto; padding: 2rem; }
+
+  .summary-item {
+    background: white;
+    border-radius: 18px;
+    padding: 1.5rem 2rem;
+    box-shadow: var(--shadow);
+    margin-bottom: 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    cursor: pointer;
+    transition: all 0.25s;
+    border: 2px solid transparent;
+  }
+
+  .summary-item:hover { border-color: var(--accent); transform: translateX(-5px); }
+
+  .sum-icon {
+    width: 55px; height: 55px;
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    border-radius: 15px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.6rem;
+    flex-shrink: 0;
+    color: white;
+  }
+
+  .sum-info { flex: 1; }
+  .sum-title { font-family: 'Cairo', sans-serif; font-weight: 700; font-size: 1.05rem; color: var(--primary); }
+  .sum-meta { color: #636e72; font-size: 0.85rem; margin-top: 4px; }
+
+  .sum-badge {
+    background: #e8f8f5;
+    color: var(--accent);
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 700;
+  }
+
+  footer {
+    background: var(--primary);
+    color: rgba(255,255,255,0.7);
+    text-align: center;
+    padding: 2rem;
+    margin-top: 4rem;
+    font-size: 0.9rem;
+  }
+
+  footer span { color: var(--accent); font-weight: 700; }
+
+  @media (max-width: 600px) {
+    .hero h1 { font-size: 2rem; }
+    .nav-links { display: none; }
+    .cards-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">
+    <div class="logo-icon">🔬</div>
+    <span>أ/ علاء السعيد فهمي</span>
+  </div>
+  <ul class="nav-links">
+    <li><a class="active" onclick="showPage('home', this)">الرئيسية</a></li>
+    <li><a onclick="showPage('lessons', this)">الدروس</a></li>
+    <li><a onclick="showPage('summaries', this)">الملخصات</a></li>
+    <li><a onclick="showPage('quiz', this)">الاختبارات</a></li>
+  </ul>
+</nav>
+
+<div class="page active" id="home">
+  <div class="hero">
+    <h1>🔬 أ/ علاء السعيد فهمي</h1>
+    <p>دروس مبسطة، ملخصات واضحة، واختبارات تفاعلية تساعدك على الفهم والتفوق</p>
+    <button class="hero-btn" onclick="showPage('lessons', document.querySelector('.nav-links li:nth-child(2) a'))">ابدأ التعلم الآن ←</button>
+  </div>
+
+  <div class="stats">
+    <div class="stat-card">
+      <div class="stat-num">12</div>
+      <div class="stat-label">درساً متاحاً</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">8</div>
+      <div class="stat-label">ملخصاً</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">30+</div>
+      <div class="stat-label">سؤالاً في الاختبارات</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">5</div>
+      <div class="stat-label">وحدات دراسية</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">⭐ أحدث الدروس</div>
+    <div class="cards-grid">
+      <div class="lesson-card" onclick="openLesson('cell')">
+        <div class="card-header">
+          <div class="card-icon">🧫</div>
+          <div>
+            <div class="card-title">الخلية الحية</div>
+            <div class="card-subtitle">أساسيات علم الأحياء</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <p>تعرف على أجزاء الخلية ووظائفها وأنواعها في الكائنات الحية المختلفة.</p>
+          <span class="tag">أحياء</span>
+          <span class="tag">الصف الثامن</span>
+        </div>
+        <div class="card-footer">
+          <button class="btn btn-primary" onclick="event.stopPropagation(); openLesson('cell')">اقرأ الدرس</button>
+          <button class="btn btn-outline" onclick="event.stopPropagation(); showPage('quiz', null); setTimeout(()=>selectTopic('bio'),100)">اختبر نفسك</button>
+        </div>
+      </div>
+
+      <div class="lesson-card" onclick="openLesson('matter')">
+        <div class="card-header" style="background: linear-gradient(135deg, #6c3483, #9b59b6)">
+          <div class="card-icon">⚗️</div>
+          <div>
+            <div class="card-title">المادة وخصائصها</div>
+            <div class="card-subtitle">علم الكيمياء</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <p>ادرس حالات المادة والتحولات الفيزيائية والكيميائية التي تمر بها.</p>
+          <span class="tag" style="background:#f5eef8; color:#9b59b6">كيمياء</span>
+          <span class="tag" style="background:#f5eef8; color:#9b59b6">الصف السابع</span>
+        </div>
+        <div class="card-footer">
+          <button class="btn btn-primary" style="background:#6c3483" onclick="event.stopPropagation(); openLesson('matter')">اقرأ الدرس</button>
+          <button class="btn btn-outline" style="border-color:#6c3483; color:#6c3483" onclick="event.stopPropagation(); showPage('quiz', null); setTimeout(()=>selectTopic('chem'),100)">اختبر نفسك</button>
+        </div>
+      </div>
+
+      <div class="lesson-card" onclick="openLesson('force')">
+        <div class="card-header" style="background: linear-gradient(135deg, #1a5276, #2e86c1)">
+          <div class="card-icon">⚡</div>
+          <div>
+            <div class="card-title">القوى والحركة</div>
+            <div class="card-subtitle">علم الفيزياء</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <p>افهم قوانين نيوتن وكيف تؤثر القوى على الأجسام وحركتها.</p>
+          <span class="tag" style="background:#ebf5fb; color:#2e86c1">فيزياء</span>
+          <span class="tag" style="background:#ebf5fb; color:#2e86c1">الصف التاسع</span>
+        </div>
+        <div class="card-footer">
+          <button class="btn btn-primary" style="background:#1a5276" onclick="event.stopPropagation(); openLesson('force')">اقرأ الدرس</button>
+          <button class="btn btn-outline" style="border-color:#1a5276; color:#1a5276" onclick="event.stopPropagation(); showPage('quiz', null); setTimeout(()=>selectTopic('phys'),100)">اختبر نفسك</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="page" id="lessons">
+  <div class="hero" style="padding: 50px 2rem 40px;">
+    <h1>📚 مكتبة الدروس</h1>
+    <p>جميع الدروس مرتبة حسب المادة والمرحلة الدراسية</p>
+  </div>
+
+  <div class="section">
+    <div class="section-title">🧬 الأحياء</div>
+    <div class="cards-grid">
+      <div class="lesson-card" onclick="openLesson('cell')">
+        <div class="card-header"><div class="card-icon">🧫</div><div><div class="card-title">الخلية الحية</div><div class="card-subtitle">وحدة الحياة الأساسية</div></div></div>
+        <div class="card-body"><p>أجزاء الخلية، نواة، غشاء، سيتوبلازم، والعضيات المختلفة.</p><span class="tag">أحياء</span></div>
+        <div class="card-footer"><button class="btn btn-primary" onclick="event.stopPropagation();openLesson('cell')">اقرأ الدرس</button></div>
+      </div>
+      <div class="lesson-card" onclick="openLesson('photosynthesis')">
+        <div class="card-header"><div class="card-icon">🌿</div><div><div class="card-title">البناء الضوئي</div><div class="card-subtitle">كيف تصنع النباتات غذاءها</div></div></div>
+        <div class="card-body"><p>عملية تحويل ضوء الشمس وثاني أكسيد الكربون والماء إلى سكر وأكسجين.</p><span class="tag">أحياء</span></div>
+        <div class="card-footer"><button class="btn btn-primary" onclick="event.stopPropagation();openLesson('photosynthesis')">اقرأ الدرس</button></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">⚗️ الكيمياء</div>
+    <div class="cards-grid">
+      <div class="lesson-card" onclick="openLesson('matter')">
+        <div class="card-header" style="background:linear-gradient(135deg,#6c3483,#9b59b6)"><div class="card-icon">⚗️</div><div><div class="card-title">المادة وخصائصها</div><div class="card-subtitle">حالات المادة</div></div></div>
+        <div class="card-body"><p>الصلبة والسائلة والغازية وكيف تتحول من حالة لأخرى.</p><span class="tag" style="background:#f5eef8;color:#9b59b6">كيمياء</span></div>
+        <div class="card-footer"><button class="btn btn-primary" style="background:#6c3483" onclick="event.stopPropagation();openLesson('matter')">اقرأ الدرس</button></div>
+      </div>
+      <div class="lesson-card" onclick="openLesson('atoms')">
+        <div class="card-header" style="background:linear-gradient(135deg,#6c3483,#9b59b6)"><div class="card-icon">⚛️</div><div><div class="card-title">الذرات والجزيئات</div><div class="card-subtitle">بناء المادة</div></div></div>
+        <div class="card-body"><p>الذرة وأجزاءها: البروتون، النيوترون، الإلكترون، وكيف تتكون الجزيئات.</p><span class="tag" style="background:#f5eef8;color:#9b59b6">كيمياء</span></div>
+        <div class="card-footer"><button class="btn btn-primary" style="background:#6c3483" onclick="event.stopPropagation();openLesson('atoms')">اقرأ الدرس</button></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">⚡ الفيزياء</div>
+    <div class="cards-grid">
+      <div class="lesson-card" onclick="openLesson('force')">
+        <div class="card-header" style="background:linear-gradient(135deg,#1a5276,#2e86c1)"><div class="card-icon">⚡</div><div><div class="card-title">القوى والحركة</div><div class="card-subtitle">قوانين نيوتن</div></div></div>
+        <div class="card-body"><p>فهم القوى وأثرها على الأجسام وقوانين الحركة الثلاثة.</p><span class="tag" style="background:#ebf5fb;color:#2e86c1">فيزياء</span></div>
+        <div class="card-footer"><button class="btn btn-primary" style="background:#1a5276" onclick="event.stopPropagation();openLesson('force')">اقرأ الدرس</button></div>
+      </div>
+      <div class="lesson-card" onclick="openLesson('energy')">
+        <div class="card-header" style="background:linear-gradient(135deg,#1a5276,#2e86c1)"><div class="card-icon">🔋</div><div><div class="card-title">الطاقة وأشكالها</div><div class="card-subtitle">تحولات الطاقة</div></div></div>
+        <div class="card-body"><p>الطاقة الحرارية، الضوئية، الكيميائية، الميكانيكية وكيف تتحول.</p><span class="tag" style="background:#ebf5fb;color:#2e86c1">فيزياء</span></div>
+        <div class="card-footer"><button class="btn btn-primary" style="background:#1a5276" onclick="event.stopPropagation();openLesson('energy')">اقرأ الدرس</button></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">🌍 علوم الأرض والبيئة</div>
+    <div class="cards-grid">
+      <div class="lesson-card" onclick="openLesson('atmosphere')">
+        <div class="card-header" style="background:linear-gradient(135deg,#1a6b3c,#27ae60)"><div class="card-icon">🌍</div><div><div class="card-title">الغلاف الجوي وطبقاته</div><div class="card-subtitle">طبقات الهواء المحيطة بالأرض</div></div></div>
+        <div class="card-body"><p>تعرف على طبقات الغلاف الجوي الخمس وخصائص كل طبقة وأهميتها للحياة على الأرض.</p><span class="tag" style="background:#e9f7ef;color:#27ae60">علوم الأرض</span></div>
+        <div class="card-footer">
+          <button class="btn btn-primary" style="background:#1a6b3c" onclick="event.stopPropagation();openLesson('atmosphere')">اقرأ الدرس</button>
+          <button class="btn btn-outline" style="border-color:#1a6b3c;color:#1a6b3c" onclick="event.stopPropagation();showPage('quiz',null);setTimeout(()=>selectTopic('earth'),100)">اختبر نفسك</button>
+        </div>
+      </div>
+      <div class="lesson-card" onclick="openLesson('weather')">
+        <div class="card-header" style="background:linear-gradient(135deg,#1a6b3c,#27ae60)"><div class="card-icon">🌤️</div><div><div class="card-title">الطقس وعوامله</div><div class="card-subtitle">ما الذي يتحكم في الطقس؟</div></div></div>
+        <div class="card-body"><p>افهم العوامل الستة التي تحدد الطقس: الحرارة، الرطوبة، الرياح، التساقط، الضغط، والسحب.</p><span class="tag" style="background:#e9f7ef;color:#27ae60">علوم الأرض</span></div>
+        <div class="card-footer">
+          <button class="btn btn-primary" style="background:#1a6b3c" onclick="event.stopPropagation();openLesson('weather')">اقرأ الدرس</button>
+          <button class="btn btn-outline" style="border-color:#1a6b3c;color:#1a6b3c" onclick="event.stopPropagation();showPage('quiz',null);setTimeout(()=>selectTopic('earth'),100)">اختبر نفسك</button>
+        </div>
+      </div>
+      <div class="lesson-card" onclick="openLesson('pollution')">
+        <div class="card-header" style="background:linear-gradient(135deg,#7b241c,#c0392b)"><div class="card-icon">🏭</div><div><div class="card-title">تلوث البيئة</div><div class="card-subtitle">الهواء • الماء • التربة</div></div></div>
+        <div class="card-body"><p>تعرف على أنواع التلوث البيئي الثلاثة وأسبابها وآثارها وطرق الحد منها وفق منهج ثاني إعدادي.</p><span class="tag" style="background:#fdedec;color:#c0392b">البيئة</span><span class="tag" style="background:#fdedec;color:#c0392b">ثاني إعدادي</span></div>
+        <div class="card-footer">
+          <button class="btn btn-primary" style="background:#7b241c" onclick="event.stopPropagation();openLesson('pollution')">اقرأ الدرس</button>
+          <button class="btn btn-outline" style="border-color:#7b241c;color:#7b241c" onclick="event.stopPropagation();showPage('quiz',null);setTimeout(()=>selectTopic('env'),100)">اختبر نفسك</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="page" id="summaries">
+  <div class="hero" style="padding:50px 2rem 40px; background:linear-gradient(135deg,#1a3a2a,#27ae60)">
+    <h1>📋 الملخصات</h1>
+    <p>ملخصات مرتبة وواضحة لجميع الدروس</p>
+  </div>
+
+  <div class="summary-list">
+    <div class="summary-item" onclick="openLesson('cell')">
+      <div class="sum-icon">🧫</div>
+      <div class="sum-info">
+        <div class="sum-title">ملخص: الخلية الحية</div>
+        <div class="sum-meta">أحياء • الصف الثامن • 5 دقائق قراءة</div>
+      </div>
+      <div class="sum-badge">أحياء</div>
+    </div>
+    <div class="summary-item" onclick="openLesson('photosynthesis')">
+      <div class="sum-icon">🌿</div>
+      <div class="sum-info">
+        <div class="sum-title">ملخص: البناء الضوئي</div>
+        <div class="sum-meta">أحياء • الصف الثامن • 4 دقائق قراءة</div>
+      </div>
+      <div class="sum-badge">أحياء</div>
+    </div>
+    <div class="summary-item" onclick="openLesson('matter')">
+      <div class="sum-icon">⚗️</div>
+      <div class="sum-info">
+        <div class="sum-title">ملخص: المادة وخصائصها</div>
+        <div class="sum-meta">كيمياء • الصف السابع • 4 دقائق قراءة</div>
+      </div>
+      <div class="sum-badge">كيمياء</div>
+    </div>
+    <div class="summary-item" onclick="openLesson('atoms')">
+      <div class="sum-icon">⚛️</div>
+      <div class="sum-info">
+        <div class="sum-title">ملخص: الذرات والجزيئات</div>
+        <div class="sum-meta">كيمياء • الصف التاسع • 6 دقائق قراءة</div>
+      </div>
+      <div class="sum-badge">كيمياء</div>
+    </div>
+    <div class="summary-item" onclick="openLesson('force')">
+      <div class="sum-icon">⚡</div>
+      <div class="sum-info">
+        <div class="sum-title">ملخص: القوى والحركة</div>
+        <div class="sum-meta">فيزياء • الصف التاسع • 5 دقائق قراءة</div>
+      </div>
+      <div class="sum-badge">فيزياء</div>
+    </div>
+    <div class="summary-item" onclick="openLesson('energy')">
+      <div class="sum-icon">🔋</div>
+      <div class="sum-info">
+        <div class="sum-title">ملخص: الطاقة وأشكالها</div>
+        <div class="sum-meta">فيزياء • الصف الثامن • 4 دقائق قراءة</div>
+      </div>
+      <div class="sum-badge">فيزياء</div>
+    </div>
+    <div class="summary-item" onclick="openLesson('atmosphere')">
+      <div class="sum-icon" style="background:linear-gradient(135deg,#1a6b3c,#27ae60)">🌍</div>
+      <div class="sum-info">
+        <div class="sum-title">ملخص: الغلاف الجوي وطبقاته</div>
+        <div class="sum-meta">علوم الأرض • الصف الثامن • 7 دقائق قراءة</div>
+      </div>
+      <div class="sum-badge" style="background:#e9f7ef;color:#27ae60">علوم الأرض</div>
+    </div>
+    <div class="summary-item" onclick="openLesson('weather')">
+      <div class="sum-icon" style="background:linear-gradient(135deg,#1a6b3c,#27ae60)">🌤️</div>
+      <div class="sum-info">
+        <div class="sum-title">ملخص: الطقس وعوامله</div>
+        <div class="sum-meta">علوم الأرض • الصف السابع • 6 دقائق قراءة</div>
+      </div>
+      <div class="sum-badge" style="background:#e9f7ef;color:#27ae60">علوم الأرض</div>
+    </div>
+    <div class="summary-item" onclick="openLesson('pollution')">
+      <div class="sum-icon" style="background:linear-gradient(135deg,#7b241c,#c0392b)">🏭</div>
+      <div class="sum-info">
+        <div class="sum-title">ملخص: تلوث البيئة (هواء - ماء - تربة)</div>
+        <div class="sum-meta">البيئة • ثاني إعدادي بحرين • 10 دقائق قراءة</div>
+      </div>
+      <div class="sum-badge" style="background:#fdedec;color:#c0392b">البيئة</div>
+    </div>
+  </div>
+</div>
+
+<div class="page" id="quiz">
+  <div class="quiz-hero">
+    <h1>🎯 اختبر معلوماتك</h1>
+    <p>اختر موضوعاً وابدأ الاختبار التفاعلي</p>
+  </div>
+
+  <div id="topic-selection">
+    <div class="quiz-topics">
+      <div class="topic-card" id="topic-bio" onclick="selectTopic('bio')">
+        <div class="topic-icon">🧬</div>
+        <div class="topic-name">الأحياء</div>
+        <div class="topic-count">10 أسئلة</div>
+      </div>
+      <div class="topic-card" id="topic-chem" onclick="selectTopic('chem')">
+        <div class="topic-icon">⚗️</div>
+        <div class="topic-name">الكيمياء</div>
+        <div class="topic-count">10 أسئلة</div>
+      </div>
+      <div class="topic-card" id="topic-phys" onclick="selectTopic('phys')">
+        <div class="topic-icon">⚡</div>
+        <div class="topic-name">الفيزياء</div>
+        <div class="topic-count">5 أسئلة</div>
+      </div>
+      <div class="topic-card" id="topic-earth" onclick="selectTopic('earth')">
+        <div class="topic-icon">🌍</div>
+        <div class="topic-name">علوم الأرض</div>
+        <div class="topic-count">10 أسئلة</div>
+      </div>
+      <div class="topic-card" id="topic-env" onclick="selectTopic('env')">
+        <div class="topic-icon">🏭</div>
+        <div class="topic-name">تلوث البيئة</div>
+        <div class="topic-count">12 سؤالاً</div>
+      </div>
+    </div>
+    <button class="start-quiz-btn" id="startBtn" onclick="startQuiz()" style="display:none">ابدأ الاختبار 🚀</button>
+  </div>
+
+  <div class="quiz-container" id="quizContainer">
+    <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="question-card">
+      <div class="q-number" id="qNumber"></div>
+      <div class="q-text" id="qText"></div>
+      <div class="options" id="options"></div>
+      <div class="explanation" id="explanation"></div>
+    </div>
+    <button class="next-btn" id="nextBtn" onclick="nextQuestion()">السؤال التالي ←</button>
+    <div class="result-card" id="resultCard">
+      <div class="result-emoji" id="resultEmoji"></div>
+      <div class="result-score" id="resultScore"></div>
+      <div class="result-msg" id="resultMsg"></div>
+      <button class="retry-btn" onclick="retryQuiz()">🔄 حاول مرة أخرى</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="lessonModal" onclick="closeModal(event)">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 id="modalTitle"></h2>
+      <button class="close-btn" onclick="closeLesson()">✕</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<footer>
+  <p>🔬 موقع <span>أ/ علاء السعيد فهمي</span> • تعلم أفضل، تفوق أكثر</p>
+</footer>
+
+<script>
+function showPage(id, link) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+  if (link) link.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+const lessons = {
+  cell: {
+    title: '🧫 الخلية الحية',
+    content: `
+      <h3>ما هي الخلية؟</h3>
+      <p>الخلية هي الوحدة الأساسية للحياة، وكل كائن حي يتكون من خلية واحدة أو أكثر. اكتشفها العالم روبرت هوك عام 1665.</p>
+      <div class="highlight-box">🔑 المعلومة الأساسية: كل الكائنات الحية تتكون من خلايا — هذه هي نظرية الخلية.</div>
+      <h3>أجزاء الخلية الحيوانية</h3>
+      <p>• <strong>النواة:</strong> مركز التحكم في الخلية، تحتوي على الحمض النووي DNA<br>
+      • <strong>الغشاء الخلوي:</strong> يحيط بالخلية ويتحكم في دخول وخروج المواد<br>
+      • <strong>السيتوبلازم:</strong> السائل الهلامي الذي تعوم فيه العضيات<br>
+      • <strong>الميتوكوندريا:</strong> محطة إنتاج الطاقة في الخلية<br>
+      • <strong>الريبوسومات:</strong> تصنع البروتينات</p>
+      <h3>الفرق بين الخلية النباتية والحيوانية</h3>
+      <p>تمتلك الخلية النباتية <strong>جداراً خلوياً</strong> من السليولوز، و<strong>بلاستيدات خضراء</strong> تحتوي على الكلوروفيل لعملية البناء الضوئي، و<strong>فجوة عصارية كبيرة</strong> لتخزين الماء.</p>
+      <div class="highlight-box">✏️ ملخص سريع: الخلية النباتية = خلية حيوانية + جدار خلوي + بلاستيدات خضراء + فجوة كبيرة</div>
+    `
+  },
+  photosynthesis: {
+    title: '🌿 البناء الضوئي',
+    content: `
+      <h3>تعريف البناء الضوئي</h3>
+      <p>هو العملية التي تستخدم فيها النباتات الضوء لتحويل ثاني أكسيد الكربون والماء إلى سكر (غلوكوز) وأكسجين.</p>
+      <div class="highlight-box">📝 المعادلة: ماء + ثاني أكسيد الكربون + ضوء → غلوكوز + أكسجين</div>
+      <h3>أين تحدث؟</h3>
+      <p>تحدث داخل البلاستيدات الخضراء في الخلايا النباتية، وتحديداً في الكلوروفيل الذي يعطي النبات لونه الأخضر.</p>
+      <h3>أهمية البناء الضوئي</h3>
+      <p>• يوفر الأكسجين الذي نتنفسه<br>
+      • يغذي النباتات التي نأكلها<br>
+      • يقلل من ثاني أكسيد الكربون في الهواء</p>
+      <div class="highlight-box">🌍 بدون البناء الضوئي لا توجد حياة على الأرض!</div>
+    `
+  },
+  matter: {
+    title: '⚗️ المادة وخصائصها',
+    content: `
+      <h3>ما هي المادة؟</h3>
+      <p>المادة هي كل شيء له كتلة ويشغل حيزاً من الفراغ. تتكون المادة من جزيئات وذرات.</p>
+      <h3>حالات المادة</h3>
+      <p>• <strong>الصلبة:</strong> جزيئاتها متقاربة جداً، شكلها وحجمها ثابتان (مثل: الجليد، الحجر)<br>
+      • <strong>السائلة:</strong> جزيئاتها متباعدة نسبياً، حجمها ثابت لكن شكلها يتغير (مثل: الماء، الزيت)<br>
+      • <strong>الغازية:</strong> جزيئاتها متباعدة جداً، شكلها وحجمها يتغيران (مثل: الهواء، البخار)</p>
+      <div class="highlight-box">🔥 التحول بين الحالات: التسخين يحول الصلب → سائل → غاز، والتبريد يعكس ذلك</div>
+      <h3>التغيرات الفيزيائية والكيميائية</h3>
+      <p>• <strong>التغير الفيزيائي:</strong> يغير الشكل لكن لا يغير التركيب الكيميائي (مثل: ذوبان الجليد)<br>
+      • <strong>التغير الكيميائي:</strong> ينتج مادة جديدة تختلف عن الأصل (مثل: احتراق الخشب)</p>
+    `
+  },
+  atoms: {
+    title: '⚛️ الذرات والجزيئات',
+    content: `
+      <h3>الذرة</h3>
+      <p>الذرة هي أصغر وحدة في المادة تحتفظ بخصائص العنصر الكيميائي. تتكون من نواة تحتوي على بروتونات وعادةً نيوترونات، تحيط بها إلكترونات.</p>
+      <div class="highlight-box">🔑 البروتون (+) ، النيوترون (متعادل) ، الإلكترون (-)</div>
+      <h3>الجزيء</h3>
+      <p>الجزيء هو مجموعة من ذرتين أو أكثر مرتبطتان معاً. مثلاً جزيء الماء (H₂O) يتكون من ذرتي هيدروجين وذرة أكسجين.</p>
+      <h3>العناصر والمركبات</h3>
+      <p>• <strong>العنصر:</strong> مادة نقية تتكون من نوع واحد من الذرات (مثل: الذهب، الأكسجين)<br>
+      • <strong>المركب:</strong> مادة تتكون من نوعين أو أكثر من العناصر مرتبطة كيميائياً (مثل: الماء، ملح الطعام)</p>
+    `
+  },
+  force: {
+    title: '⚡ القوى والحركة',
+    content: `
+      <h3>ما هي القوة؟</h3>
+      <p>القوة هي أي تأثير يمكن أن يغير حالة حركة جسم، سواء جعله يتحرك، أو إيقافه، أو تغيير اتجاهه. تقاس بوحدة النيوتن (N).</p>
+      <h3>قوانين نيوتن للحركة</h3>
+      <p>• <strong>القانون الأول (القصور الذاتي):</strong> الجسم الساكن يبقى ساكناً والمتحرك يبقى متحركاً ما لم تؤثر عليه قوة خارجية<br>
+      • <strong>القانون الثاني:</strong> القوة = الكتلة × التسارع (F = ma)<br>
+      • <strong>القانون الثالث:</strong> لكل فعل رد فعل مساوٍ له في المقدار ومعاكس في الاتجاه</p>
+      <div class="highlight-box">🚀 مثال عملي: الصاروخ يطلق الغازات للأسفل (فعل)، فيتحرك للأعلى (رد فعل)</div>
+      <h3>أنواع القوى</h3>
+      <p>الجاذبية، الاحتكاك، القوة المغناطيسية، قوة الشد، قوة الدفع.</p>
+    `
+  },
+  energy: {
+    title: '🔋 الطاقة وأشكالها',
+    content: `
+      <h3>ما هي الطاقة؟</h3>
+      <p>الطاقة هي القدرة على إنجاز شغل أو إحداث تغيير. لا تُخلق الطاقة ولا تُفنى، بل تتحول من شكل لآخر.</p>
+      <div class="highlight-box">⚖️ قانون حفظ الطاقة: الطاقة لا تفنى ولا تُستحدث من العدم</div>
+      <h3>أشكال الطاقة</h3>
+      <p>• <strong>الطاقة الحرارية:</strong> ناتجة عن حركة الجزيئات (الحرارة)<br>
+      • <strong>الطاقة الضوئية:</strong> طاقة الضوء والإشعاع<br>
+      • <strong>الطاقة الكيميائية:</strong> مخزنة في الروابط الكيميائية (الطعام، الوقود)<br>
+      • <strong>الطاقة الميكانيكية:</strong> طاقة الحركة والوضع<br>
+      • <strong>الطاقة الكهربائية:</strong> تدفق الإلكترونات</p>
+      <h3>تحولات الطاقة</h3>
+      <p>المصباح يحول الطاقة الكهربائية إلى ضوء وحرارة. الطعام يحول الطاقة الكيميائية إلى طاقة حركة في جسمنا.</p>
+    `
+  },
+  pollution: {
+    title: '🏭 تلوث البيئة',
+    content: `<h3>ما هو تلوث البيئة؟</h3><p>تلوث البيئة هو إدخال مواد ضارة أو طاقة إلى البيئة الطبيعية بصورة تؤدي إلى اختلال التوازن البيئي وإلحاق الضرر بالكائنات الحية والإنسان. ينقسم تلوث البيئة إلى ثلاثة أنواع رئيسية: تلوث الهواء، وتلوث الماء، وتلوث التربة.</p><div class="highlight-box">🌍 التلوث البيئي من أخطر المشكلات التي تواجه كوكب الأرض في القرن الحادي والعشرين.</div>`
+  },
+  atmosphere: {
+    title: '🌍 الغلاف الجوي وطبقاته',
+    content: `<h3>ما هو الغلاف الجوي؟</h3><p>الغلاف الجوي هو الغلاف الغازي الذي يحيط بكوكب الأرض ويمتد لآلاف الكيلومترات فوق سطحها. يتكون بشكل رئيسي من النيتروجين (78%) والأكسجين (21%) وغازات أخرى (1%).</p><div class="highlight-box">🔑 الغلاف الجوي يحمي الأرض من الأشعة الضارة ويحافظ على درجة الحرارة المناسبة للحياة.</div>`
+  },
+  weather: {
+    title: '🌤️ الطقس وعوامله',
+    content: `<h3>ما هو الطقس؟</h3><p>الطقس هو حالة الغلاف الجوي في منطقة معينة خلال فترة زمنية قصيرة. يختلف عن المناخ الذي يصف الأنماط الجوية على مدى سنوات طويلة.</p><div class="highlight-box">🔑 الطقس = ما يحدث اليوم في السماء | المناخ = النمط الجوي على مدى سنوات</div>`
+  }
+};
+
+function openLesson(id) {
+  const lesson = lessons[id];
+  if (!lesson) return;
+  document.getElementById('modalTitle').textContent = lesson.title;
+  document.getElementById('modalBody').innerHTML = lesson.content;
+  document.getElementById('lessonModal').classList.add('open');
+}
+
+function closeLesson() {
+  document.getElementById('lessonModal').classList.remove('open');
+}
+
+function closeModal(e) {
+  if (e.target.id === 'lessonModal') closeLesson();
+}
+
+const quizData = {
+  bio: [
+    { q: 'ما هي الوحدة الأساسية للحياة؟', opts: ['الذرة', 'الخلية', 'الجزيء', 'النسيج'], ans: 1, exp: 'الخلية هي الوحدة الأساسية للحياة التي تتكون منها جميع الكائنات الحية.' },
+    { q: 'أين يوجد الحمض النووي DNA في الخلية؟', opts: ['الميتوكوندريا', 'الريبوسوم', 'النواة', 'الغشاء الخلوي'], ans: 2, exp: 'النواة هي مركز تحكم الخلية وتحتوي على الحمض النووي DNA.' },
+    { q: 'ما وظيفة الميتوكوندريا؟', opts: ['تصنيع البروتين', 'إنتاج الطاقة', 'التحكم في الخلية', 'حماية الخلية'], ans: 1, exp: 'الميتوكوندريا هي "محطة الطاقة" في الخلية، تنتج ATP.' },
+    { q: 'ما الذي يميز الخلية النباتية عن الحيوانية؟', opts: ['النواة', 'الريبوسوم', 'الجدار الخلوي والبلاستيدات الخضراء', 'الغشاء الخلوي'], ans: 2, exp: 'الخلية النباتية تمتلك جداراً خلوياً وبلاستيدات خضراء لا توجد في الخلية الحيوانية.' },
+    { q: 'ما المادة التي تمتصها النباتات في البناء الضوئي؟', opts: ['الأكسجين فقط', 'الماء وثاني أكسيد الكربون', 'الغلوكوز', 'النيتروجين'], ans: 1, exp: 'النبات يمتص الماء وثاني أكسيد الكربون مع الضوء لينتج الغلوكوز والأكسجين.' },
+  ],
+  chem: [
+    { q: 'ما حالة المادة التي لها شكل وحجم ثابتان؟', opts: ['السائل', 'الغاز', 'الصلب', 'البلازما'], ans: 2, exp: 'الصلب له شكل وحجم ثابتان لأن جزيئاته متقاربة جداً.' },
+    { q: 'ذوبان الجليد هو مثال على؟', opts: ['تغير كيميائي', 'تغير فيزيائي', 'تفاعل كيميائي', 'احتراق'], ans: 1, exp: 'ذوبان الجليد تغير فيزيائي لأن التركيب الكيميائي للماء لا يتغير.' },
+    { q: 'ما الذي يوجد في نواة الذرة؟', opts: ['الإلكترونات فقط', 'البروتونات فقط', 'البروتونات والنيوترونات', 'الجزيئات'], ans: 2, exp: 'نواة الذرة تحتوي على البروتونات (موجبة) والنيوترونات (متعادلة)، والإلكترونات تدور حولها.' },
+    { q: 'الماء (H₂O) هو مثال على؟', opts: ['عنصر', 'مركب', 'خليط', 'ذرة'], ans: 1, exp: 'الماء مركب لأنه يتكون من نوعين مختلفين من العناصر (هيدروجين وأكسجين) مرتبطَين كيميائياً.' },
+    { q: 'ما شحنة الإلكترون؟', opts: ['موجبة', 'متعادلة', 'سالبة', 'لا شحنة له'], ans: 2, exp: 'الإلكترون له شحنة سالبة، بينما البروتون له شحنة موجبة والنيوترون متعادل.' },
+  ],
+  phys: [
+    { q: 'ما وحدة قياس القوة؟', opts: ['كيلوغرام', 'نيوتن', 'جول', 'واط'], ans: 1, exp: 'القوة تقاس بوحدة النيوتن (N) نسبةً للعالم إسحاق نيوتن.' },
+    { q: 'ماذا ينص القانون الأول لنيوتن؟', opts: ['F = ma', 'الجسم الساكن يبقى ساكناً ما لم تؤثر عليه قوة', 'لكل فعل رد فعل', 'الطاقة تتحول'], ans: 1, exp: 'القانون الأول يُعرف بقانون القصور الذاتي: الجسم يقاوم أي تغيير في حالة حركته.' },
+    { q: 'ما العلاقة بين القوة والكتلة والتسارع؟', opts: ['F = m + a', 'F = m / a', 'F = m × a', 'F = a / m'], ans: 2, exp: 'القانون الثاني لنيوتن: القوة = الكتلة × التسارع (F = ma).' },
+    { q: 'الصاروخ يتحرك للأعلى لأن؟', opts: ['الهواء خفيف', 'لكل فعل رد فعل معاكس', 'الجاذبية تجذبه', 'يفقد كتلته'], ans: 1, exp: 'هذا تطبيق للقانون الثالث لنيوتن: الغازات تُدفع للأسفل (فعل) فيتحرك الصاروخ للأعلى (رد فعل).' },
+    { q: 'أي مما يلي مثال على تحول طاقة كيميائية إلى حركية؟', opts: ['المصباح الكهربائي', 'أكل الطعام والمشي', 'الشمعة المضيئة', 'المروحة الكهربائية'], ans: 1, exp: 'الطعام يحتوي على طاقة كيميائية تتحول في الجسم إلى طاقة حركية عند المشي.' },
+  ],
+  earth: [
+    { q: 'ما هي الطبقة التي تحدث فيها ظواهر الطقس كالأمطار والعواصف؟', opts: ['الستراتوسفير', 'الميزوسفير', 'التروبوسفير', 'الثيرموسفير'], ans: 2, exp: 'التروبوسفير هي أقرب طبقة للأرض وتمتد 12 كم، وتحدث فيها جميع ظواهر الطقس.' },
+    { q: 'في أي طبقة توجد طبقة الأوزون التي تحمينا من الأشعة فوق البنفسجية؟', opts: ['التروبوسفير', 'الستراتوسفير', 'الميزوسفير', 'الإكسوسفير'], ans: 1, exp: 'طبقة الأوزون موجودة في الستراتوسفير التي تمتد من 12 إلى 50 كم ارتفاعاً.' },
+    { q: 'ما الطبقة التي تحترق فيها النيازك القادمة من الفضاء؟', opts: ['التروبوسفير', 'الستراتوسفير', 'الميزوسفير', 'الثيرموسفير'], ans: 2, exp: 'الميزوسفير هي أبرد الطبقات وتمتد من 50 إلى 80 كم، وفيها تحترق معظم النيازك.' },
+    { q: 'أين تحدث ظاهرة الشفق القطبي (الأضواء الشمالية)؟', opts: ['التروبوسفير', 'الميزوسفير', 'الستراتوسفير', 'الثيرموسفير'], ans: 3, exp: 'الشفق القطبي يحدث في الثيرموسفير (الأيونوسفير) الذي يمتد من 80 إلى 700 كم.' },
+    { q: 'ما أكثر غاز في تركيب الغلاف الجوي؟', opts: ['الأكسجين', 'ثاني أكسيد الكربون', 'النيتروجين', 'الهيليوم'], ans: 2, exp: 'النيتروجين يشكّل 78% من الغلاف الجوي، يليه الأكسجين بنسبة 21%.' }
+  ],
+  env: [
+    { q: 'ما الغاز الذي يسبب ظاهرة الاحتباس الحراري وينتج من احتراق الوقود؟', opts: ['أول أكسيد الكربون', 'ثاني أكسيد الكبريت', 'ثاني أكسيد الكربون', 'النيتروجين'], ans: 2, exp: 'ثاني أكسيد الكربون (CO₂) الناتج من احتراق الوقود هو المتسبب الرئيسي في ظاهرة الاحتباس الحراري.' },
+    { q: 'ما الغاز السام عديم اللون والرائحة الناتج من الاحتراق غير الكامل؟', opts: ['ثاني أكسيد الكربون', 'أول أكسيد الكربون', 'ثاني أكسيد الكبريت', 'الأوزون'], ans: 1, exp: 'أول أكسيد الكربون (CO) غاز سام يرتبط بخضاب الدم ويمنع نقل الأكسجين وقد يسبب الوفاة.' },
+    { q: 'ما الذي يسبب الأمطار الحمضية؟', opts: ['ثاني أكسيد الكربون فقط', 'ثاني أكسيد الكبريت وأكاسيد النيتروجين', 'بخار الماء', 'الغبار والجسيمات الدقيقة'], ans: 1, exp: 'ثاني أكسيد الكبريت وأكاسيد النيتروجين يتحدان مع بخار الماء في الجو مكوّنَين أحماضاً تسقط مع المطر.' },
+    { q: 'ما المرض الذي ينتشر من تلوث مياه الشرب بالبكتيريا؟', opts: ['سرطان الرئة', 'الكوليرا والتيفوئيد', 'الربو', 'التهاب المفاصل'], ans: 1, exp: 'تلوث مياه الشرب بالصرف الصحي يسبب أمراضاً خطيرة كالكوليرا والتيفوئيد والدوسنتاريا.' }
+  ]
+};
+
+let currentTopic = null;
+let currentQ = 0;
+let score = 0;
+let answered = false;
+
+function selectTopic(topic) {
+  document.querySelectorAll('.topic-card').forEach(c => c.classList.remove('selected'));
+  document.getElementById('topic-' + topic).classList.add('selected');
+  currentTopic = topic;
+  document.getElementById('startBtn').style.display = 'block';
+}
+
+function startQuiz() {
+  if (!currentTopic) return;
+  currentQ = 0;
+  score = 0;
+  answered = false;
+  document.getElementById('topic-selection').style.display = 'none';
+  document.getElementById('quizContainer').classList.add('active');
+  document.getElementById('resultCard').classList.remove('show');
+  document.querySelector('.question-card').style.display = 'block';
+  showQuestion();
+}
+
+function showQuestion() {
+  const qs = quizData[currentTopic];
+  if (currentQ >= qs.length) { showResult(); return; }
+  const q = qs[currentQ];
+  answered = false;
+  document.getElementById('qNumber').textContent = `السؤال ${currentQ + 1} من ${qs.length}`;
+  document.getElementById('qText').textContent = q.q;
+  document.getElementById('progressFill').style.width = ((currentQ / qs.length) * 100) + '%';
+  document.getElementById('explanation').classList.remove('show');
+  document.getElementById('explanation').textContent = '';
+  document.getElementById('nextBtn').classList.remove('show');
+
+  const optDiv = document.getElementById('options');
+  optDiv.innerHTML = '';
+  q.opts.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'option';
+    btn.textContent = opt;
+    btn.onclick = () => answer(i);
+    optDiv.appendChild(btn);
+  });
+}
+
+function answer(idx) {
+  if (answered) return;
+  answered = true;
+  const q = quizData[currentTopic][currentQ];
+  const opts = document.querySelectorAll('.option');
+  opts.forEach((btn, i) => {
+    if (i === q.ans) btn.classList.add('correct');
+    else if (i === idx && idx !== q.ans) btn.classList.add('wrong');
+    btn.onclick = null;
+  });
+  if (idx === q.ans) score++;
+  const expEl = document.getElementById('explanation');
+  expEl.textContent = '💡 ' + q.exp;
+  expEl.classList.add('show');
+  document.getElementById('nextBtn').classList.add('show');
+  document.getElementById('nextBtn').textContent = currentQ + 1 < quizData[currentTopic].length ? 'السؤال التالي ←' : 'عرض النتيجة 🎉';
+}
+
+function nextQuestion() {
+  currentQ++;
+  showQuestion();
+}
+
+function showResult() {
+  document.querySelector('.question-card').style.display = 'none';
+  document.getElementById('nextBtn').classList.remove('show');
+  const total = quizData[currentTopic].length;
+  const pct = Math.round((score / total) * 100);
+  document.getElementById('resultScore').textContent = score + ' / ' + total;
+  let emoji, msg;
+  if (pct >= 80) { emoji = '🏆'; msg = 'ممتاز! أداء رائع جداً'; }
+  else if (pct >= 60) { emoji = '👍'; msg = 'جيد! يمكنك تحسين نتيجتك'; }
+  else { emoji = '📚'; msg = 'راجع الدرس مرة أخرى وحاول ثانية'; }
+  document.getElementById('resultEmoji').textContent = emoji;
+  document.getElementById('resultMsg').textContent = msg;
+  document.getElementById('progressFill').style.width = '100%';
+  document.getElementById('resultCard').classList.add('show');
+}
+
+function retryQuiz() {
+  document.querySelector('.question-card').style.display = 'block';
+  document.getElementById('resultCard').classList.remove('show');
+  currentQ = 0;
+  score = 0;
+  answered = false;
+  showQuestion();
+}
+</script>
+</body>
+</html>
